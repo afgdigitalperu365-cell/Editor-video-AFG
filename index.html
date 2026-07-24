@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor de Video Profesional</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎬 Editor de Video Profesional</h1>
+            <p>Edita videos directamente en tu navegador</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Panel de herramientas -->
+            <aside class="toolbar">
+                <div class="tool-section">
+                    <h3>📁 Archivo</h3>
+                    <button id="uploadVideo" class="btn btn-primary">📤 Cargar Video</button>
+                    <input type="file" id="videoInput" accept="video/*" style="display:none;">
+                    <button id="downloadVideo" class="btn btn-success" disabled>💾 Descargar</button>
+                </div>
+
+                <div class="tool-section">
+                    <h3>✂️ Edición</h3>
+                    <div class="control-group">
+                        <label>Inicio (segundos)</label>
+                        <input type="number" id="startTime" min="0" value="0" step="0.1">
+                    </div>
+                    <div class="control-group">
+                        <label>Fin (segundos)</label>
+                        <input type="number" id="endTime" min="0" value="0" step="0.1">
+                    </div>
+                    <button id="trimBtn" class="btn btn-info" disabled>✂️ Recortar</button>
+                </div>
+
+                <div class="tool-section">
+                    <h3>🎨 Filtros</h3>
+                    <div class="control-group">
+                        <label>Brillo (%)</label>
+                        <input type="range" id="brightness" min="0" max="200" value="100">
+                        <span id="brightnessValue">100%</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Contraste (%)</label>
+                        <input type="range" id="contrast" min="0" max="200" value="100">
+                        <span id="contrastValue">100%</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Saturación (%)</label>
+                        <input type="range" id="saturation" min="0" max="200" value="100">
+                        <span id="saturationValue">100%</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Escala de grises (%)</label>
+                        <input type="range" id="grayscale" min="0" max="100" value="0">
+                        <span id="grayscaleValue">0%</span>
+                    </div>
+                    <button id="resetFilters" class="btn btn-secondary">🔄 Restablecer</button>
+                </div>
+
+                <div class="tool-section">
+                    <h3>🔊 Audio</h3>
+                    <div class="control-group">
+                        <label>Volumen (%)</label>
+                        <input type="range" id="volume" min="0" max="100" value="100">
+                        <span id="volumeValue">100%</span>
+                    </div>
+                    <button id="muteBtn" class="btn btn-secondary">🔇 Silenciar</button>
+                </div>
+
+                <div class="tool-section">
+                    <h3>📊 Velocidad</h3>
+                    <div class="control-group">
+                        <label>Velocidad (x)</label>
+                        <select id="playbackSpeed">
+                            <option value="0.5">0.5x (Lento)</option>
+                            <option value="1" selected>1x (Normal)</option>
+                            <option value="1.25">1.25x</option>
+                            <option value="1.5">1.5x</option>
+                            <option value="2">2x (Rápido)</option>
+                        </select>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Panel principal -->
+            <main class="editor">
+                <div class="preview-section">
+                    <h2>Vista Previa</h2>
+                    <video id="videoPreview" controls style="display:none;">
+                        Tu navegador no soporta video HTML5
+                    </video>
+                    <div id="noVideoMessage" class="no-video-message">
+                        <p>📹 Carga un video para comenzar</p>
+                    </div>
+                </div>
+
+                <div class="timeline-section">
+                    <h3>⏱️ Timeline</h3>
+                    <div class="timeline-container">
+                        <canvas id="timelineCanvas"></canvas>
+                        <div class="timeline-scrubber" id="timelineScrubber"></div>
+                    </div>
+                    <div class="timeline-controls">
+                        <button id="playBtn" class="btn btn-small">▶️ Reproducir</button>
+                        <button id="pauseBtn" class="btn btn-small">⏸️ Pausar</button>
+                        <span id="timeDisplay">0:00 / 0:00</span>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>ℹ️ Información del Video</h3>
+                    <div id="videoInfo">
+                        <p>Duración: <span id="duration">0:00</span></p>
+                        <p>Resolución: <span id="resolution">-</span></p>
+                        <p>Tamaño: <span id="fileSize">-</span></p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
