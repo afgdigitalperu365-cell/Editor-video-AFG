@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📝 My To-Do List</h1>
+            <p>Stay organized and productive</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="taskInput" 
+                        placeholder="Add a new task..."
+                        class="task-input"
+                    >
+                    <select id="prioritySelect" class="priority-select">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <button id="addBtn" class="btn btn-add">➕ Add Task</button>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+                <button class="filter-btn" data-filter="high">High Priority</button>
+                <div class="right-actions">
+                    <span id="taskCount" class="task-count">0 tasks</span>
+                    <button id="clearBtn" class="btn btn-clear">🗑️ Clear All</button>
+                </div>
+            </div>
+
+            <!-- Tasks List -->
+            <div class="tasks-container">
+                <div id="tasksList" class="tasks-list"></div>
+                <div id="emptyMessage" class="empty-message">
+                    <p>✨ No tasks yet. Add one to get started!</p>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <span class="stat-label">Total Tasks</span>
+                    <span id="totalTasks" class="stat-value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Completed</span>
+                    <span id="completedTasks" class="stat-value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Pending</span>
+                    <span id="pendingTasks" class="stat-value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">High Priority</span>
+                    <span id="highPriorityTasks" class="stat-value">0</span>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>💾 All tasks are automatically saved to your device</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
